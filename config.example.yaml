@@ -1,0 +1,17 @@
+# Initial multimodal model: official Ollama Gemma 4 26B tag. It was selected
+# for image-capable metadata work; use it on Isengard only after checking its
+# current resource headroom.
+#
+# Isengard's Wi-Fi/DMZ-LAN address at the time this template was prepared.
+# Update it if the host address changes.
+ollama:
+  base_url: http://192.168.0.214:11434
+  model: gemma4:26b
+  timeout_seconds: 900
+  keep_alive: 5m
+generation:
+  temperature: 0
+  num_ctx: 4096
+  num_predict: 512
+  seed: 42
+  stream: false

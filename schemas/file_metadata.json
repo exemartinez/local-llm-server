@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "document_type", "summary", "dates", "people", "organizations", "tags", "language", "confidence", "needs_review"],
+  "properties": {
+    "title": {"type": "string"},
+    "document_type": {"type": "string"},
+    "summary": {"type": "string"},
+    "dates": {"type": "array", "items": {"type": "string"}},
+    "people": {"type": "array", "items": {"type": "string"}},
+    "organizations": {"type": "array", "items": {"type": "string"}},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "language": {"type": "string"},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "needs_review": {"type": "boolean"}
+  }
+}

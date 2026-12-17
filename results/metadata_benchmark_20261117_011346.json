@@ -1,0 +1,86 @@
+{
+  "timestamp_utc": "2026-11-17T04:10:57.516096+00:00",
+  "base_url": "http://127.0.0.1:11434",
+  "model": "qwen3.5:4b",
+  "num_ctx": 2048,
+  "cases": [
+    {
+      "name": "text_metadata",
+      "prompt": "Extract cautious metadata as the supplied JSON schema. Use only supplied evidence. File: 2026-11-15_acme_invoice.txt\nText: Invoice INV-1042. Issued 2026-11-15 by Acme Paper Co. to Northwind Archive. One archival storage box; total USD 42.50. Contact: Ana Torres.",
+      "elapsed_seconds": 102.944,
+      "gpu_before": {
+        "vram_used_mib": 1169.0,
+        "temperature_c": 45.0,
+        "power_w": 36.7
+      },
+      "gpu_after": {
+        "vram_used_mib": 4902.0,
+        "temperature_c": 63.0,
+        "power_w": 99.76
+      },
+      "status": "ok",
+      "response": "{\n  \"title\": \"Invoice Metadata\",\n  \"document_type\": \"Invoice\",\n  \"summary\": \"INV-1042 issued by Acme Paper Co.\",\n  \"dates\": [\n    \"2026-11-15\"\n  ],\n  \"people\": [\n    \"Ana Torres\",\n    \"Acme Paper Co.\",\n    \"Northwind Archive\"\n  ],\n  \"organizations\": [\n    \"Acme Paper Co.\",\n    \"Northwind Archive\"\n  ],\n  \"tags\": [\n    \"Invoice\",\n    \"Archival Storage\",\n    \"2026-11-15\"\n  ],\"language\": \"en\",\n  \"confidence\": 1.0,\n  \"needs_review\": false\n}",
+      "parsed": {
+        "title": "Invoice Metadata",
+        "document_type": "Invoice",
+        "summary": "INV-1042 issued by Acme Paper Co.",
+        "dates": [
+          "2026-11-15"
+        ],
+        "people": [
+          "Ana Torres",
+          "Acme Paper Co.",
+          "Northwind Archive"
+        ],
+        "organizations": [
+          "Acme Paper Co.",
+          "Northwind Archive"
+        ],
+        "tags": [
+          "Invoice",
+          "Archival Storage",
+          "2026-11-15"
+        ],
+        "language": "en",
+        "confidence": 1.0,
+        "needs_review": false
+      },
+      "json_parse_error": null,
+      "ollama": {
+        "model": "qwen3.5:4b",
+        "total_duration": 102847741900,
+        "load_duration": 35342053200,
+        "prompt_eval_count": 95,
+        "eval_count": 1888,
+        "done_reason": "stop"
+      }
+    },
+    {
+      "name": "vision_blue_pixel",
+      "prompt": "Extract metadata from this disposable test image. It contains a single blue pixel, no text, and no real-world document. Do not invent people, dates, organizations, or a title.",
+      "elapsed_seconds": 64.296,
+      "gpu_before": {
+        "vram_used_mib": 4902.0,
+        "temperature_c": 63.0,
+        "power_w": 99.76
+      },
+      "gpu_after": {
+        "vram_used_mib": 4924.0,
+        "temperature_c": 72.0,
+        "power_w": 124.84
+      },
+      "status": "ok",
+      "response": "",
+      "parsed": null,
+      "json_parse_error": "Expecting value: line 1 column 1 (char 0)",
+      "ollama": {
+        "model": "qwen3.5:4b",
+        "total_duration": 64294550500,
+        "load_duration": 6908800,
+        "prompt_eval_count": 58,
+        "eval_count": 1990,
+        "done_reason": "length"
+      }
+    }
+  ]
+}

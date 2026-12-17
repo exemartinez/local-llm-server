@@ -1,0 +1,7 @@
+config.yaml
+.venv/
+.idea/
+__pycache__/
+*.py[cod]
+results/*.local.json
+
